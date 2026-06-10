@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capital Wire — Bridging Markets Across the Globe</title>
+  <meta name="description" content="Capital Wire: international trade services — imports, exports, supplier sourcing, customs, logistics and more. Bilingual site (EN/ES)." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="capital-wire-logo.png">
+  <style>
+    :root{
+      --bg:#FAF7F2;
+      --text:#1a1209;
+      --muted:#6b5c3e;
+      --surface:#ffffff;
+      --accent:#C9A227;
+      --accent-2:#a07c10;
+      --accent-light:#F5E9C0;
+      --ring:rgba(201,162,39,.18);
+      --shadow:0 14px 40px rgba(100,70,10,.12);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0d0e0a;
+        --text:#f0e9d6;
+        --muted:#a89568;
+        --surface:#141208;
+        --accent:#D4AF37;
+        --accent-2:#f0c84a;
+        --accent-light:rgba(212,175,55,.12);
+        --ring:rgba(212,175,55,.2);
+        --shadow:0 18px 60px rgba(0,0,0,.6);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:var(--bg);
+    }
+    @media (prefers-color-scheme: dark){
+      body{background:radial-gradient(1200px 800px at 10% -10%, #1a1508 0, transparent 60%), radial-gradient(1000px 800px at 110% -20%, #1c1a08 0, transparent 60%), #0d0e0a}
+    }
+    a{color:inherit}
+    .container{width:min(1180px,92vw);margin:0 auto}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(1.3) blur(10px);
+      background:color-mix(in oklab, var(--surface) 80%, transparent);
+      border-bottom:1px solid var(--ring);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+    .brand img{height:44px;width:auto;object-fit:contain}
+    .menu{display:flex;gap:1rem;align-items:center}
+    .menu a{font-weight:600;text-decoration:none;opacity:.85;padding:.4rem .6rem;border-radius:10px;transition:background .2s,opacity .2s}
+    .menu a:hover{background:var(--accent-light);opacity:1}
+    .lang{display:flex;align-items:center;gap:.45rem}
+    select{appearance:none;border:1px solid var(--ring);background:var(--surface);color:var(--text);padding:.5rem .8rem;border-radius:10px;box-shadow:var(--shadow);font-weight:600;cursor:pointer}
+
+    /* HERO */
+    .hero{position:relative;overflow:hidden}
+    .hero-bg{
+      position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(900px 600px at 80% 50%, color-mix(in oklab, var(--accent), transparent 88%), transparent 70%);
+    }
+    .hero .split{
+      display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1rem,4vw,3rem);align-items:center;
+      padding:clamp(2.5rem,7vw,6rem) 0;
+      position:relative;
+    }
+    .hero h1{margin:0 0 .6rem;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
+    .kicker{
+      font-size:.8rem;text-transform:uppercase;letter-spacing:.2em;font-weight:800;
+      color:var(--accent);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem
+    }
+    .kicker::before{content:"";display:block;width:24px;height:2px;background:var(--accent);border-radius:2px}
+    .hero p{color:var(--muted);font-size:clamp(1rem,2vw,1.125rem);max-width:65ch;line-height:1.7}
+    .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+    .btn{
+      border:1px solid var(--ring);background:var(--surface);color:var(--text);
+      padding:.85rem 1.2rem;border-radius:14px;font-weight:700;text-decoration:none;
+      display:inline-flex;align-items:center;gap:.5rem;
+      box-shadow:var(--shadow);cursor:pointer;
+      transition:transform .2s ease, filter .25s ease, box-shadow .2s ease;
+      font-family:inherit;font-size:1rem
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(100,70,10,.18)}
+    .btn.primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#fff;border-color:transparent;
+    }
+    .btn.primary:hover{filter:brightness(1.08)}
+    .chipset{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+    .chip{
+      border:1px solid var(--ring);padding:.4rem .75rem;border-radius:999px;
+      font-weight:600;font-size:.85rem;
+      background:color-mix(in oklab, var(--accent), transparent 92%);
+      color:var(--accent-2)
+    }
+    .mock{
+      border:1px solid var(--ring);border-radius:22px;overflow:hidden;
+      box-shadow:var(--shadow);position:relative
+    }
+    .mock img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;filter:grayscale(20%) saturate(90%);}
+    .mock::after{
+      content:"";position:absolute;inset:auto 10% 10% auto;width:120px;height:120px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--accent), transparent 30%), transparent 70%);
+      pointer-events:none;
+    }
+
+    /* SECTIONS */
+    section{padding:clamp(2.2rem,5vw,4.6rem) 0}
+    .section-label{
+      font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;font-weight:800;
+      color:var(--accent);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem
+    }
+    .section-label::before{content:"";display:block;width:16px;height:2px;background:var(--accent);border-radius:2px}
+    .title{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:.5rem}
+    .title h2{margin:0;font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em}
+    .lead{color:var(--muted);max-width:75ch;line-height:1.7}
+
+    /* GRID & CARDS */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+    .card{
+      grid-column:span 4;background:var(--surface);border:1px solid var(--ring);
+      border-radius:18px;padding:1.3rem;
+      transition:transform .2s ease, box-shadow .2s ease;
+      border-left:3px solid var(--accent)
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(100,70,10,.14)}
+    .card h3{margin:.35rem 0 .4rem;font-size:1rem}
+    .card p{color:var(--muted);font-size:.95rem;line-height:1.6}
+    .card-icon{font-size:1.5rem;margin-bottom:.2rem}
+
+    /* METHOD STEPS */
+    .steps .step{
+      grid-column:span 3;border:1px dashed var(--ring);
+      border-radius:16px;padding:1.1rem;
+      background:color-mix(in oklab, var(--accent), transparent 96%)
+    }
+    .steps .step .step-num{
+      font-size:1.8rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.4rem;
+      opacity:.6
+    }
+    .steps .step strong{display:block;margin-bottom:.3rem}
+
+    /* GALLERY / INDUSTRIES */
+    .tiles .tile{grid-column:span 4;border-radius:16px;overflow:hidden;border:1px solid var(--ring);background:var(--surface)}
+    .tile img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;filter:grayscale(40%);transition:filter .35s ease, transform .35s ease}
+    .tile:hover img{filter:grayscale(0%);transform:scale(1.03)}
+    .tile .caption{padding:.65rem .9rem;font-weight:700;font-size:.95rem}
+
+    /* CTA BANNER */
+    .cta{
+      display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;
+      border:1px solid var(--ring);border-radius:16px;padding:1.2rem 1.4rem;
+      background:color-mix(in oklab, var(--accent), transparent 94%)
+    }
+    .cta p{margin:0}
+
+    /* CONTACT FORM */
+    form input, form textarea, form select{
+      background:var(--bg);border:1px solid var(--ring);color:var(--text);
+      border-radius:12px;font-family:inherit;font-size:1rem;outline:none;
+      transition:border-color .2s
+    }
+    form input:focus, form textarea:focus{border-color:var(--accent)}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--ring);padding:2.5rem 0 3rem;color:var(--muted)}
+    .footlinks a{text-decoration:none;margin-right:1.2rem;font-weight:600;transition:color .2s}
+    .footlinks a:hover{color:var(--accent)}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .hero .split{grid-template-columns:1fr}
+      .card{grid-column:span 6}
+      .steps .step{grid-column:span 6}
+      .tiles .tile{grid-column:span 6}
+    }
+    @media (max-width:640px){
+      .card,.steps .step,.tiles .tile{grid-column:span 12}
+      .cta{grid-template-columns:1fr}
+      .menu a{display:none}
+    }
+
+    /* GOLD DIVIDER */
+    .gold-rule{height:2px;background:linear-gradient(90deg, transparent, var(--accent), transparent);border:none;margin:0;opacity:.4}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Capital Wire – home">
+        <img src="capital-wire-logo.png" alt="Capital Wire logo">
+        <span style="font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:var(--accent)">CAPITAL WIRE</span>
+      </a>
+      <nav class="menu">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#method" data-i18n="nav_method">Method</a>
+        <a href="#industries" data-i18n="nav_industries">Industries</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" id="contact-link" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="lang">
+        <label for="lang" style="font-weight:700;color:var(--accent)">🌐</label>
+        <select id="lang" aria-label="Language selector">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container split">
+        <div>
+          <div class="kicker" data-i18n="hero_kicker">International Trade Services</div>
+          <h1 data-i18n="hero_title">Bridging markets across the globe, deal by deal.</h1>
+          <p data-i18n="hero_copy">
+            Capital Wire connects businesses to global markets through structured trade operations, reliable supplier networks and clear documentation. From the first inquiry to the final delivery — we keep the wire moving.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#services" data-i18n="btn_view_services">View services</a>
+            <a class="btn" href="#contact" data-i18n="btn_contact">Start a conversation</a>
+          </div>
+          <div class="chipset" aria-hidden="true">
+            <span class="chip">Incoterms</span>
+            <span class="chip">Customs</span>
+            <span class="chip">Quality</span>
+            <span class="chip">Finance</span>
+            <span class="chip">Compliance</span>
+          </div>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1712578585453-5c66c7a2080d?q=80&w=1170&auto=format&fit=crop" alt="Container ship at port">
+        </div>
+      </div>
+    </section>
+
+    <hr class="gold-rule">
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-label" data-i18n="svc_label">What we do</div>
+        <div class="title">
+          <h2 data-i18n="svc_title">Services</h2>
+        </div>
+        <p class="lead" data-i18n="svc_lead">
+          We focus on international trade operations with a practical scope. Each service comes with a clear checklist, a responsible owner and structured follow-up so information keeps moving.
+        </p>
+
+        <div class="grid" style="margin-top:1.4rem">
+          <article class="card">
+            <div class="card-icon">📦</div>
+            <h3 data-i18n="svc_1_t">Imports</h3>
+            <p data-i18n="svc_1_d">End-to-end coordination for purchase orders, supplier communication, documentation and delivery to your warehouse.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✈️</div>
+            <h3 data-i18n="svc_2_t">Exports</h3>
+            <p data-i18n="svc_2_d">Commercial and operational support to ship products abroad with the right terms, packing and paperwork.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔍</div>
+            <h3 data-i18n="svc_3_t">Supplier Sourcing & Vetting</h3>
+            <p data-i18n="svc_3_d">We locate manufacturers, compare quotations, check references and pre-screen quality to reduce trial-and-error.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛃</div>
+            <h3 data-i18n="svc_4_t">Customs & Brokerage Liaison</h3>
+            <p data-i18n="svc_4_d">We coordinate with your broker, prepare required documents and keep an audit trail for each shipment.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🗺️</div>
+            <h3 data-i18n="svc_5_t">Incoterms & Freight Advisory</h3>
+            <p data-i18n="svc_5_d">Door-to-door analysis of routes, modes and responsibilities. Clear recommendations in one page.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💳</div>
+            <h3 data-i18n="svc_6_t">Trade Finance Coordination</h3>
+            <p data-i18n="svc_6_d">Support with letters of credit, advance payments, escrow and milestone-based schedules with simple checks.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔬</div>
+            <h3 data-i18n="svc_7_t">Quality Control & Factory Audits</h3>
+            <p data-i18n="svc_7_d">Checklists for pre-production, in-line and pre-shipment inspections. Photo reports that are quick to review.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📊</div>
+            <h3 data-i18n="svc_8_t">Market Entry Research</h3>
+            <p data-i18n="svc_8_d">Light research: channels, competitors, landed costs and regulatory signals so you can size opportunities.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🤝</div>
+            <h3 data-i18n="svc_9_t">B2B Matchmaking & Representation</h3>
+            <p data-i18n="svc_9_d">We open conversations, schedule demos and represent your company in fairs or online meetings.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔄</div>
+            <h3 data-i18n="svc_10_t">After-sales & Warranty Logistics</h3>
+            <p data-i18n="svc_10_d">We coordinate replacements, returns and technical follow-ups with clear SLAs and traceable communication.</p>
+          </article>
+        </div>
+
+        <div class="cta" style="margin-top:1.6rem">
+          <p data-i18n="svc_cta_text"><strong>Need something specific?</strong> Tell us what you are trying to do and we'll propose a small, testable first step.</p>
+          <a class="btn primary" href="#contact" data-i18n="svc_cta_btn">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="gold-rule">
+
+    <!-- METHOD -->
+    <section id="method">
+      <div class="container">
+        <div class="section-label" data-i18n="mtd_label">How we work</div>
+        <div class="title">
+          <h2 data-i18n="mtd_title">Method</h2>
+        </div>
+        <p class="lead" data-i18n="mtd_lead">
+          Our approach is straightforward: understand the full picture, define clear rules, choose the right tools and maintain a steady rhythm. We build systems your team can sustain independently.
+        </p>
+        <div class="grid steps" style="margin-top:1.2rem">
+          <div class="step">
+            <div class="step-num">01</div>
+            <strong data-i18n="mtd_1_t">Discovery</strong>
+            <span data-i18n="mtd_1_d">Context, goals and constraints. We map the current process and responsibilities.</span>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <strong data-i18n="mtd_2_t">Framework</strong>
+            <span data-i18n="mtd_2_d">Definitions, thresholds and templates. Everyone knows who does what and when.</span>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <strong data-i18n="mtd_3_t">Tools</strong>
+            <span data-i18n="mtd_3_d">We adapt to your stack. Docs, sheets and trackers live together and stay searchable.</span>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <strong data-i18n="mtd_4_t">Cadence</strong>
+            <span data-i18n="mtd_4_d">Structured checkpoints with honest metrics and brief updates. Progress compounds.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="gold-rule">
+
+    <!-- INDUSTRIES / GALLERY -->
+    <section id="industries">
+      <div class="container">
+        <div class="section-label" data-i18n="ind_label">Sectors</div>
+        <div class="title">
+          <h2 data-i18n="ind_title">Industries we support</h2>
+        </div>
+        <p class="lead" data-i18n="ind_lead">We operate across sectors. Below are typical examples — we confirm specific requirements before each engagement.</p>
+        <div class="grid tiles" style="margin-top:1.2rem">
+          <figure class="tile">
+            <img src="https://images.unsplash.com/photo-1647427060118-4911c9821b82?q=80&w=1170&auto=format&fit=crop" alt="Industrial manufacturing">
+            <figcaption class="caption" data-i18n="ind_1">Manufacturing</figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="https://images.unsplash.com/photo-1532186773960-85649e5cb70b?q=80&w=1171&auto=format&fit=crop" alt="Consumer electronics">
+            <figcaption class="caption" data-i18n="ind_2">Electronics</figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="https://images.unsplash.com/photo-1677774884290-24fd51a8c9ee?q=80&w=1332&auto=format&fit=crop" alt="Healthcare products">
+            <figcaption class="caption" data-i18n="ind_3">Healthcare & Aids</figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="https://images.unsplash.com/photo-1638135724311-ffe2560001dc?q=80&w=1170&auto=format&fit=crop" alt="Apparel warehouse">
+            <figcaption class="caption" data-i18n="ind_4">Apparel & Textiles</figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="https://images.unsplash.com/photo-1621955050136-8e1cd6ed72e9?q=80&w=1171&auto=format&fit=crop" alt="Packaging line">
+            <figcaption class="caption" data-i18n="ind_5">Packaging</figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="https://images.unsplash.com/photo-1656075005522-3f7695e35db3?q=80&w=1331&auto=format&fit=crop" alt="Agriculture landscape">
+            <figcaption class="caption" data-i18n="ind_6">Agro & Food</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <hr class="gold-rule">
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-label" data-i18n="faq_label">Questions</div>
+        <div class="title"><h2 data-i18n="faq_title">Frequently Asked Questions</h2></div>
+        <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:.8rem">
+          <details class="card" style="grid-column:span 6">
+            <summary style="cursor:pointer;font-weight:700" data-i18n="q1_t">Do you give investment advice?</summary>
+            <p data-i18n="q1_d">No. We provide operational support and information. Any financial decision should be evaluated independently considering applicable risks.</p>
+          </details>
+          <details class="card" style="grid-column:span 6">
+            <summary style="cursor:pointer;font-weight:700" data-i18n="q2_t">How do we start?</summary>
+            <p data-i18n="q2_d">We schedule a short call to understand your case, then suggest a small, low-risk first step. If it works, we scale gradually.</p>
+          </details>
+          <details class="card" style="grid-column:span 6">
+            <summary style="cursor:pointer;font-weight:700" data-i18n="q3_t">What tools do you use?</summary>
+            <p data-i18n="q3_d">Usually the ones you already have: documents, spreadsheets, shared drives and simple trackers. Maintainability beats novelty.</p>
+          </details>
+          <details class="card" style="grid-column:span 6">
+            <summary style="cursor:pointer;font-weight:700" data-i18n="q4_t">Can you join our meetings?</summary>
+            <p data-i18n="q4_d">Yes. We can participate in supplier calls, logistics reviews or internal check-ins as observers or facilitators.</p>
+          </details>
+        </div>
+
+        <div class="cta" id="contact" style="margin-top:1.6rem">
+          <p data-i18n="cta_text"><strong>Prefer email?</strong> Send us a note and we'll reply with next steps.</p>
+          <a class="btn" href="#contact-form" data-i18n="cta_btn">Open contact form</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="gold-rule">
+
+    <!-- CONTACT FORM -->
+    <section id="contact-form">
+      <div class="container">
+        <div class="section-label" data-i18n="form_label">Get in touch</div>
+        <div class="title">
+          <h2 data-i18n="form_title">Contact</h2>
+        </div>
+        <form action="https://formsubmit.co/capitalwire.contact@gmail.com" method="POST" class="grid" style="grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:.8rem">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_subject" value="New message from Capital Wire website">
+          <input type="hidden" name="_template" value="table">
+          <label class="card" style="grid-column:span 6">
+            <span style="display:block;font-weight:700;margin-bottom:.4rem" data-i18n="form_name_l">Name</span>
+            <input name="name" type="text" placeholder="Your name" required style="width:100%;padding:.8rem 1rem">
+          </label>
+          <label class="card" style="grid-column:span 6">
+            <span style="display:block;font-weight:700;margin-bottom:.4rem" data-i18n="form_email_l">Email</span>
+            <input name="email" type="email" placeholder="you@email.com" required style="width:100%;padding:.8rem 1rem">
+          </label>
+          <label class="card" style="grid-column:span 12">
+            <span style="display:block;font-weight:700;margin-bottom:.4rem" data-i18n="form_msg_l">Message</span>
+            <textarea name="message" placeholder="How can we help?" required style="width:100%;min-height:130px;padding:.9rem 1rem;resize:vertical"></textarea>
+          </label>
+          <div style="grid-column:span 12;display:flex;gap:.7rem;justify-content:flex-end">
+            <button class="btn" type="reset" data-i18n="form_reset">Clear</button>
+            <button class="btn primary" type="submit" data-i18n="form_send">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+        <img src="capital-wire-logo.png" alt="Capital Wire logo" style="height:36px;width:auto;object-fit:contain">
+      </div>
+      <p class="lead" style="font-size:.9rem" data-i18n="disclaimer">
+        Disclaimer: The information on this website is for informational purposes only and does not constitute financial, investment, legal or tax advice. No performance is promised and no results are guaranteed.
+      </p>
+      <div class="footlinks" style="margin-top:.8rem">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#method" data-i18n="nav_method">Method</a>
+        <a href="#industries" data-i18n="nav_industries">Industries</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact-form" data-i18n="nav_contact">Contact</a>
+      </div>
+      <p style="margin-top:1rem;font-size:.88rem;color:var(--muted)">© <span id="year"></span> Capital Wire · <a href="mailto:capitalwire.contact@gmail.com" style="color:var(--accent);text-decoration:none">capitalwire.contact@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        nav_services: "Services",
+        nav_method: "Method",
+        nav_industries: "Industries",
+        nav_faq: "FAQ",
+        nav_contact: "Contact",
+        hero_kicker: "International Trade Services",
+        hero_title: "Bridging markets across the globe, deal by deal.",
+        hero_copy: "Capital Wire connects businesses to global markets through structured trade operations, reliable supplier networks and clear documentation. From the first inquiry to the final delivery — we keep the wire moving.",
+        btn_view_services: "View services",
+        btn_contact: "Start a conversation",
+        svc_label: "What we do",
+        svc_title: "Services",
+        svc_lead: "We focus on international trade operations with a practical scope. Each service comes with a clear checklist, a responsible owner and structured follow-up so information keeps moving.",
+        svc_1_t: "Imports",
+        svc_1_d: "End-to-end coordination for purchase orders, supplier communication, documentation and delivery to your warehouse.",
+        svc_2_t: "Exports",
+        svc_2_d: "Commercial and operational support to ship products abroad with the right terms, packing and paperwork.",
+        svc_3_t: "Supplier Sourcing & Vetting",
+        svc_3_d: "We locate manufacturers, compare quotations, check references and pre-screen quality to reduce trial-and-error.",
+        svc_4_t: "Customs & Brokerage Liaison",
+        svc_4_d: "We coordinate with your broker, prepare required documents and keep an audit trail for each shipment.",
+        svc_5_t: "Incoterms & Freight Advisory",
+        svc_5_d: "Door-to-door analysis of routes, modes and responsibilities. Clear recommendations in one page.",
+        svc_6_t: "Trade Finance Coordination",
+        svc_6_d: "Support with letters of credit, advance payments, escrow and milestone-based schedules with simple checks.",
+        svc_7_t: "Quality Control & Factory Audits",
+        svc_7_d: "Checklists for pre-production, in-line and pre-shipment inspections. Photo reports that are quick to review.",
+        svc_8_t: "Market Entry Research",
+        svc_8_d: "Light research: channels, competitors, landed costs and regulatory signals so you can size opportunities.",
+        svc_9_t: "B2B Matchmaking & Representation",
+        svc_9_d: "We open conversations, schedule demos and represent your company in fairs or online meetings.",
+        svc_10_t: "After-sales & Warranty Logistics",
+        svc_10_d: "We coordinate replacements, returns and technical follow-ups with clear SLAs and traceable communication.",
+        svc_cta_text: "Need something specific? Tell us what you are trying to do and we'll propose a small, testable first step.",
+        svc_cta_btn: "Contact us",
+        mtd_label: "How we work",
+        mtd_title: "Method",
+        mtd_lead: "Our approach is straightforward: understand the full picture, define clear rules, choose the right tools and maintain a steady rhythm. We build systems your team can sustain independently.",
+        mtd_1_t: "Discovery", mtd_1_d: "Context, goals and constraints. We map the current process and responsibilities.",
+        mtd_2_t: "Framework", mtd_2_d: "Definitions, thresholds and templates. Everyone knows who does what and when.",
+        mtd_3_t: "Tools", mtd_3_d: "We adapt to your stack. Docs, sheets and trackers live together and stay searchable.",
+        mtd_4_t: "Cadence", mtd_4_d: "Structured checkpoints with honest metrics and brief updates. Progress compounds.",
+        ind_label: "Sectors",
+        ind_title: "Industries we support",
+        ind_lead: "We operate across sectors. Below are typical examples — we confirm specific requirements before each engagement.",
+        ind_1: "Manufacturing", ind_2: "Electronics", ind_3: "Healthcare & Aids", ind_4: "Apparel & Textiles", ind_5: "Packaging", ind_6: "Agro & Food",
+        faq_label: "Questions",
+        faq_title: "Frequently Asked Questions",
+        q1_t: "Do you give investment advice?", q1_d: "No. We provide operational support and information. Any financial decision should be evaluated independently considering applicable risks.",
+        q2_t: "How do we start?", q2_d: "We schedule a short call to understand your case, then suggest a small, low-risk first step. If it works, we scale gradually.",
+        q3_t: "What tools do you use?", q3_d: "Usually the ones you already have: documents, spreadsheets, shared drives and simple trackers. Maintainability beats novelty.",
+        q4_t: "Can you join our meetings?", q4_d: "Yes. We can participate in supplier calls, logistics reviews or internal check-ins as observers or facilitators.",
+        cta_text: "Prefer email? Send us a note and we'll reply with next steps.",
+        cta_btn: "Open contact form",
+        form_label: "Get in touch",
+        form_title: "Contact",
+        form_name_l: "Name",
+        form_email_l: "Email",
+        form_msg_l: "Message",
+        form_reset: "Clear",
+        form_send: "Send",
+        disclaimer: "Disclaimer: The information on this website is for informational purposes only and does not constitute financial, investment, legal or tax advice. No performance is promised and no results are guaranteed."
+      },
+      es: {
+        nav_services: "Servicios",
+        nav_method: "Método",
+        nav_industries: "Industrias",
+        nav_faq: "Preguntas",
+        nav_contact: "Contacto",
+        hero_kicker: "Servicios de Comercio Internacional",
+        hero_title: "Conectando mercados en todo el mundo, operación por operación.",
+        hero_copy: "Capital Wire conecta empresas con mercados globales a través de operaciones comerciales estructuradas, redes de proveedores confiables y documentación clara. Desde la primera consulta hasta la entrega final — mantenemos el canal activo.",
+        btn_view_services: "Ver servicios",
+        btn_contact: "Iniciar una conversación",
+        svc_label: "Lo que hacemos",
+        svc_title: "Servicios",
+        svc_lead: "Nos enfocamos en la operación de comercio internacional con un alcance práctico. Cada servicio incluye un checklist claro, un responsable y seguimiento estructurado para que la información fluya.",
+        svc_1_t: "Importaciones",
+        svc_1_d: "Coordinación integral: órdenes de compra, comunicación con proveedores, documentación y entrega en tu depósito.",
+        svc_2_t: "Exportaciones",
+        svc_2_d: "Soporte comercial y operativo para enviar productos al exterior con los términos, embalaje y documentos adecuados.",
+        svc_3_t: "Búsqueda y Validación de Proveedores",
+        svc_3_d: "Localizamos fabricantes, comparamos cotizaciones, verificamos referencias y pre-filtramos calidad para reducir prueba y error.",
+        svc_4_t: "Aduana & Gestoría",
+        svc_4_d: "Coordinamos con tu despachante, preparamos la documentación requerida y mantenemos trazabilidad por envío.",
+        svc_5_t: "Asesoría en Incoterms & Fletes",
+        svc_5_d: "Análisis puerta a puerta de rutas, modos y responsabilidades. Recomendaciones claras en una página.",
+        svc_6_t: "Coordinación de Finanzas del Comercio",
+        svc_6_d: "Soporte con cartas de crédito, anticipos, escrow y cronogramas por hitos con controles simples.",
+        svc_7_t: "Control de Calidad & Auditorías",
+        svc_7_d: "Listas de control para pre-producción, en proceso y pre-embarque. Reportes con fotos ágiles de revisar.",
+        svc_8_t: "Investigación de Mercado",
+        svc_8_d: "Investigación liviana: canales, competidores, costo puesto y normativa para dimensionar oportunidades.",
+        svc_9_t: "Vinculación B2B & Representación",
+        svc_9_d: "Abrimos conversaciones, organizamos demos y representamos a tu empresa en ferias o reuniones online.",
+        svc_10_t: "Logística de Postventa & Garantías",
+        svc_10_d: "Coordinamos reemplazos, devoluciones y seguimientos técnicos con SLAs claros y comunicación trazable.",
+        svc_cta_text: "¿Necesitás algo específico? Contanos qué querés lograr y proponemos un primer paso concreto.",
+        svc_cta_btn: "Contactanos",
+        mtd_label: "Cómo trabajamos",
+        mtd_title: "Método",
+        mtd_lead: "Nuestro enfoque es directo: entender el panorama completo, definir reglas claras, elegir las herramientas adecuadas y mantener un ritmo constante. Construimos sistemas que tu equipo puede sostener de forma independiente.",
+        mtd_1_t: "Descubrimiento", mtd_1_d: "Contexto, objetivos y restricciones. Mapeamos el proceso actual y las responsabilidades.",
+        mtd_2_t: "Marco de trabajo", mtd_2_d: "Definiciones, umbrales y plantillas. Todos saben quién hace qué y cuándo.",
+        mtd_3_t: "Herramientas", mtd_3_d: "Nos adaptamos a tu stack. Documentos, planillas y tableros conviven y quedan buscables.",
+        mtd_4_t: "Cadencia", mtd_4_d: "Revisiones estructuradas con métricas honestas y actualizaciones breves. El progreso se acumula.",
+        ind_label: "Sectores",
+        ind_title: "Industrias con las que trabajamos",
+        ind_lead: "Operamos en distintos sectores. Estos son ejemplos típicos — confirmamos requisitos específicos en cada caso.",
+        ind_1: "Manufactura", ind_2: "Electrónica", ind_3: "Salud & Ayudas Técnicas", ind_4: "Indumentaria & Textil", ind_5: "Packaging", ind_6: "Agro & Alimentos",
+        faq_label: "Preguntas",
+        faq_title: "Preguntas Frecuentes",
+        q1_t: "¿Brindan asesoramiento de inversión?", q1_d: "No. Brindamos soporte operativo e información. Cualquier decisión financiera debe evaluarse de forma independiente considerando los riesgos.",
+        q2_t: "¿Cómo empezamos?", q2_d: "Agendamos una llamada breve para entender tu caso y proponemos un primer paso concreto y de bajo riesgo. Si funciona, escalamos.",
+        q3_t: "¿Qué herramientas usan?", q3_d: "Generalmente las que ya tenés: documentos, planillas, drives compartidos y tableros simples. La mantenibilidad vale más que la novedad.",
+        q4_t: "¿Pueden sumarse a nuestras reuniones?", q4_d: "Sí. Podemos participar en llamadas con proveedores, revisiones logísticas o reuniones internas como observadores o facilitadores.",
+        cta_text: "¿Preferís por correo? Mandanos un mensaje y respondemos con próximos pasos.",
+        cta_btn: "Abrir formulario de contacto",
+        form_label: "Ponete en contacto",
+        form_title: "Contacto",
+        form_name_l: "Nombre",
+        form_email_l: "Correo",
+        form_msg_l: "Mensaje",
+        form_reset: "Limpiar",
+        form_send: "Enviar",
+        disclaimer: "Aviso: La información de este sitio es exclusivamente informativa y no constituye asesoramiento financiero, de inversión, legal ni impositivo. No se prometen rendimientos ni se garantizan resultados."
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      localStorage.setItem("cw_lang", lang);
+      document.documentElement.lang = lang === "es" ? "es" : "en";
+    }
+
+    const selector = document.getElementById("lang");
+    selector.addEventListener("change", e => setLang(e.target.value));
+    const saved = localStorage.getItem("cw_lang") || ((navigator.language || "en").startsWith("es") ? "es" : "en");
+    selector.value = saved;
+    setLang(saved);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
